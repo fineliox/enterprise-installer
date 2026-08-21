@@ -2,9 +2,11 @@
 # Fineliox Enterprise installer bootstrap (public).
 # Downloads the customer package (install.sh + Compose + Cosign materials).
 # Does not start the platform and does not skip license or Cosign checks.
+#
+# Prefer GitHub: Cloudflare on fineliox.com often returns HTTP 403 to AWS EC2 /
+# datacenter IP ranges. Override with FINELIOX_DOWNLOAD_BASE / FINELIOX_PACKAGE_URL.
 set -euo pipefail
 
-# Prefer GitHub (reachable from AWS). Override with FINELIOX_DOWNLOAD_BASE if needed.
 BASE="${FINELIOX_DOWNLOAD_BASE:-https://raw.githubusercontent.com/fineliox/enterprise-installer/main}"
 BASE="${BASE%/}"
 PKG_URL="${FINELIOX_PACKAGE_URL:-https://github.com/fineliox/enterprise-installer/releases/latest/download/fineliox-enterprise-latest.tar.gz}"
@@ -56,9 +58,11 @@ fi
 echo
 echo "Package ready: $DIR"
 echo
-echo "Next (online Self-Hosted instance — pulls signed images, needs Docker 24+, Compose v2, Cosign, and a signed .lic):"
+echo "Next (online Self-Hosted instance — pulls signed images; Docker/Compose/Cosign can be auto-installed if you accept):"
 echo "  cd \"$DIR\""
 echo "  ./install.sh --license /path/to/fineliox-license.lic"
+echo "  # or non-interactive dependency install:"
+echo "  ./install.sh --install-deps --license /path/to/fineliox-license.lic"
 echo
 echo "Air-gapped / offline hosts also need image tarballs in ./images/ — see https://fineliox.com/docs/enterprise/air-gapped"
 echo "License files are issued from Fineliox Cloud → Account → Licenses (not included in this download)."
